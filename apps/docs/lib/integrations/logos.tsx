@@ -494,6 +494,20 @@ const context7Logo = (props: LogoProps) => (
   </svg>
 );
 
+const crawloraLogo = (props: LogoProps) => (
+  <svg fill="none" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" {...props}>
+    <rect width="64" height="64" rx="14" fill="#0E7C66" />
+    <path
+      d="M20 18h24M20 18v28M20 32h16M20 46h24M44 18v14M36 32v14"
+      stroke="#fff"
+      strokeWidth="5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <circle cx="44" cy="46" r="4" fill="#fff" />
+  </svg>
+);
+
 export const notionLogo = (props: LogoProps) => <SiNotion {...props} />;
 
 const upstashLogo = (props: LogoProps) => <SiUpstash color="default" {...props} />;
@@ -1637,6 +1651,7 @@ export const logos = {
   sent: sentLogo,
   context: contextLogo,
   context7: context7Logo,
+  crawlora: crawloraLogo,
   notion: notionLogo,
   datadog: datadogLogo,
   honeycomb: honeycombLogo,

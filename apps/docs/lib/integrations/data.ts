@@ -3060,6 +3060,38 @@ The allowlist limits the connection to Context7's two read-only documentation to
     configureNote:
       "Create a free API key in the [Context7 dashboard](https://context7.com/dashboard?tab=settings). eve sends it as an Authorization Bearer token, and Context7 uses it to apply your plan's limits. The connection still works without a key, at Context7's anonymous limits. Vercel Connect is not required.",
   },
+  crawlora: {
+    logo: "crawlora",
+    docsHref: "https://crawlora.net/docs",
+    keywords: ["mcp", "web search", "google maps", "places", "reviews", "local business"],
+    authModes: ["apiKey"],
+    apiKey: {
+      env: "CRAWLORA_API_KEY",
+      header: "Authorization",
+    },
+    quickStart: `Create \`agent/connections/crawlora.ts\`. The filename creates the \`crawlora\` connection. Crawlora calls consume credits, so this connection requires approval for every call:
+
+\`\`\`ts
+import { always } from "eve/tools/approval";
+import { defineMcpClientConnection } from "eve/connections";
+
+export default defineMcpClientConnection({
+  url: "https://mcp.crawlora.net/mcp/family/google",
+  description: "Crawlora: search the web, find places, and retrieve business details and reviews.",
+  headers: () => ({
+    Authorization: \`Bearer \${process.env.CRAWLORA_API_KEY!}\`,
+  }),
+  tools: {
+    allow: ["google_search", "google_map_search", "google_map_place", "google_map_place_reviews"],
+  },
+  approval: always(),
+});
+\`\`\`
+
+The allowlist limits the connection to four tools, so the agent can search the web, find places, and read business details and reviews without seeing the rest of the Crawlora catalog. Keep the API key in a server-side environment variable. eve sends it directly to Crawlora and does not expose it to the model.`,
+    configureNote:
+      "Create an API key in your Crawlora account and set it as CRAWLORA_API_KEY. Calls consume credits, so keep approval enabled, or use approval rules that prevent unattended spend.",
+  },
   context: {
     logo: "context",
     docsHref: "https://docs.context.dev/install-mcp",

@@ -1383,6 +1383,22 @@
       ]
     },
     {
+      "name": "connection/crawlora",
+      "type": "registry:item",
+      "title": "Crawlora",
+      "description": "Search the web, find places, and retrieve business details and reviews.",
+      "envVars": {
+        "CRAWLORA_API_KEY": ""
+      },
+      "files": [
+        {
+          "path": "registry/connections/crawlora.ts",
+          "type": "registry:file",
+          "target": "agent/connections/crawlora.ts"
+        }
+      ]
+    },
+    {
       "name": "connection/flora",
       "type": "registry:item",
       "title": "FLORA",

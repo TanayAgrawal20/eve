@@ -681,6 +681,18 @@ export const INTEGRATIONS: readonly IntegrationEntry[] = [
     },
   },
   {
+    slug: "crawlora",
+    name: "Crawlora",
+    kind: "connection",
+    tagline: "Search the web, find places, and retrieve business details and reviews.",
+    surfaces: { scaffoldable: false, registry: true, gallery: true },
+    connection: {
+      description:
+        "Crawlora: search the web, find places, and retrieve business details and reviews.",
+      mcp: { url: "https://mcp.crawlora.net/mcp/family/google" },
+    },
+  },
+  {
     slug: "flora",
     name: "FLORA",
     kind: "connection",
