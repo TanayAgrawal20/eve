@@ -1,4 +1,4 @@
-﻿import { always } from "eve/tools/approval";
+import { always } from "eve/tools/approval";
 import { defineMcpClientConnection } from "eve/connections";
 
 export default defineMcpClientConnection({

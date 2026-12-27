@@ -495,16 +495,37 @@ const context7Logo = (props: LogoProps) => (
 );
 
 const crawloraLogo = (props: LogoProps) => (
-  <svg fill="none" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" {...props}>
-    <rect width="64" height="64" rx="14" fill="#0E7C66" />
-    <path
-      d="M20 18h24M20 18v28M20 32h16M20 46h24M44 18v14M36 32v14"
-      stroke="#fff"
-      strokeWidth="5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <circle cx="44" cy="46" r="4" fill="#fff" />
+  <svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+    <defs>
+      <linearGradient id="crawlora-bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#15B481" />
+        <stop offset="1" stopColor="#0A7A54" />
+      </linearGradient>
+      <linearGradient id="crawlora-sheen" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#ffffff" stopOpacity="0.18" />
+        <stop offset="0.55" stopColor="#ffffff" stopOpacity="0" />
+      </linearGradient>
+    </defs>
+    <rect width="512" height="512" rx="116" fill="url(#crawlora-bg)" />
+    <rect width="512" height="512" rx="116" fill="url(#crawlora-sheen)" />
+    <g transform="translate(106,106) scale(12.5)">
+      <g
+        fill="none"
+        stroke="#ffffff"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <polyline points="17.30,6.70 9.13,5.07 4.5,12 9.13,18.93 17.30,17.30" />
+      </g>
+      <g fill="#ffffff">
+        <circle cx="17.30" cy="6.70" r="1.45" />
+        <circle cx="9.13" cy="5.07" r="1.45" />
+        <circle cx="4.5" cy="12" r="1.45" />
+        <circle cx="9.13" cy="18.93" r="1.45" />
+        <circle cx="17.30" cy="17.30" r="2.25" />
+      </g>
+    </g>
   </svg>
 );
 

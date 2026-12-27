@@ -12,6 +12,7 @@ import { integrationMarkdown } from "./discovery";
 import brightdataConnection from "../../registry/connections/brightdata";
 import attioConnection from "../../registry/connections/attio";
 import cloudflareConnection from "../../registry/connections/cloudflare";
+import crawloraConnection from "../../registry/connections/crawlora";
 import firefliesConnection from "../../registry/connections/fireflies";
 import flyConnection from "../../registry/connections/fly";
 import gitlabConnection from "../../registry/connections/gitlab";
@@ -115,6 +116,35 @@ describe("Parallel connection setup", () => {
     } finally {
       vi.unstubAllEnvs();
       vi.resetModules();
+    }
+  });
+});
+
+describe("Crawlora connection setup", () => {
+  it("installs with an API key instead of Connect, matches the installed file, and limits tools to search and maps", () => {
+    const integration = getIntegration("crawlora")!;
+    const markdown = integrationMarkdown(integration);
+    const source = readFileSync(
+      new URL("../../registry/connections/crawlora.ts", import.meta.url),
+      "utf8",
+    );
+
+    expect(buildConnectionInstall(integration)).toContain("eve add connection/crawlora");
+    expect(markdown).not.toContain("vercel connect create");
+    expect(integration.quickStart).toContain(source.trim());
+    expect(crawloraConnection.url).toBe("https://mcp.crawlora.net/mcp/family/google");
+    expect(crawloraConnection.tools).toEqual({
+      allow: ["google_search", "google_map_search", "google_map_place", "google_map_place_reviews"],
+    });
+  });
+
+  it("sends CRAWLORA_API_KEY as the bearer token", () => {
+    vi.stubEnv("CRAWLORA_API_KEY", "test-crawlora-key");
+    try {
+      const headers = crawloraConnection.headers as () => Record<string, string>;
+      expect(headers()).toEqual({ Authorization: "Bearer test-crawlora-key" });
+    } finally {
+      vi.unstubAllEnvs();
     }
   });
 });
