@@ -3090,7 +3090,7 @@ export default defineMcpClientConnection({
 
 The allowlist limits the connection to four tools, so the agent can search the web, find places, and read business details and reviews without seeing the rest of the Crawlora catalog. Keep the API key in a server-side environment variable. eve sends it directly to Crawlora and does not expose it to the model.`,
     configureNote:
-      "Create an API key in your Crawlora account and set it as CRAWLORA_API_KEY. Calls consume credits, so keep approval enabled, or use approval rules that prevent unattended spend.",
+      "Create an API key in the [Crawlora dashboard](https://crawlora.net/app/api-keys) and set it as CRAWLORA_API_KEY. Calls consume credits, so keep approval enabled, or use approval rules that prevent unattended spend.",
   },
   context: {
     logo: "context",
